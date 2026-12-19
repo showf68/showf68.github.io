@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מודלי AI פתוחים לעברית | HebNikud, HebVoice, HebSTT</title>
-<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (HebNikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
+<title>מודלי AI פתוחים לעברית | KolAI-Nikud, HebVoice, HebSTT</title>
+<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (KolAI-Nikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -284,17 +284,17 @@
     <div class="models-grid">
       <article class="mcard">
         <div class="mcard-head">
-          <h3>HebNikud</h3>
+          <h3>KolAI-Nikud</h3>
           <span class="mcard-lic ltr">Apache-2.0</span>
         </div>
-        <p>המרת טקסט עברי לא מנוקד להגייה פונמית מדויקת עם הטעמה, כולל הומוגרפים קשים, שפה יומיומית, תורה והלכה.</p>
+        <p>המרת טקסט עברי לא מנוקד להגייה פונמית מדויקת עם הטעמה, כולל הומוגרפים קשים, שפה יומיומית, תורה והלכה. אומן על טקסט עברי ציבורי וגם על משפטי טלפוניה פרטיים (הנתונים אינם מפורסמים).</p>
         <ul class="mcard-metrics">
-          <li><span>MILIM-Bench רשמי</span><b class="num" id="card-milim">73.4%</b></li>
-          <li><span>שיעור שגיאות מילים (gt.tsv)</span><b class="num" id="card-gt">10.09%</b></li>
+          <li><span>MILIM-Bench רשמי</span><b class="num" id="card-milim">73.1%</b></li>
+          <li><span>שיעור שגיאות מילים (gt.tsv)</span><b class="num" id="card-gt">10.51%</b></li>
           <li><span>מהירות על GPU</span><b class="num">~9 ms</b></li>
         </ul>
         <div class="mcard-foot">
-          <a class="btn-card" href="https://huggingface.co/showf/hebnikud-v9" id="link-nikud-hf">Hugging Face</a>
+          <a class="btn-card" href="https://huggingface.co/kolai-he/KolAI-Nikud" id="link-nikud-hf">Hugging Face</a>
           <a href="#benchmarks">טבלת השוואה</a>
         </div>
       </article>
@@ -304,7 +304,7 @@
           <h3>HebVoice TTS</h3>
           <span class="mcard-lic ltr">MIT</span>
         </div>
-        <p>שרת הקראה טבעית מבוסס BlueV3 עם HebNikud מובנה ו-12 קולות מקוריים ללא שכפול קול אנושי.</p>
+        <p>שרת הקראה טבעית מבוסס BlueV3 עם KolAI-Nikud מובנה ו-12 קולות מקוריים ללא שכפול קול אנושי.</p>
         <ul class="mcard-metrics">
           <li><span>מהירות סינתזה</span><b class="num">40× RT</b></li>
           <li><span>זמן הפקה למשפט</span><b class="num">108 ms</b></li>
@@ -372,10 +372,10 @@
         </thead>
         <tbody>
           <tr class="row-ours">
-            <td id="tbl-nikud-name">HebNikud v9</td>
+            <td id="tbl-nikud-name">KolAI-Nikud</td>
             <td>ניקוד והגייה (G2P)</td>
-            <td class="num" id="tbl-nikud-score">73.4% MILIM-Bench</td>
-            <td id="tbl-nikud-gain">מקום 1 משקלים פתוחים (+2.4 pts מול RenikudPlus), מנצח Gemini 3.1 Pro ו-GPT-6</td>
+            <td class="num" id="tbl-nikud-score">73.1% MILIM-Bench</td>
+            <td id="tbl-nikud-gain">מקום 1 משקלים פתוחים (+1.5 pts מול RenikudPlus), מנצח Gemini 3.1 Pro ו-GPT-6</td>
             <td class="num">0.6 GB</td>
             <td class="ltr">Apache-2.0</td>
           </tr>
@@ -415,7 +415,7 @@
         <div class="code-bar">
           <div class="code-tabs" role="tablist" aria-label="דוגמת קוד">
             <button class="ctab" role="tab" aria-selected="true" data-code="docker">Docker (TTS + Nikud)</button>
-            <button class="ctab" role="tab" aria-selected="false" data-code="python">Python (HebNikud)</button>
+            <button class="ctab" role="tab" aria-selected="false" data-code="python">Python (KolAI-Nikud)</button>
             <button class="ctab" role="tab" aria-selected="false" data-code="stt">Python (HebSTT)</button>
           </div>
           <button class="copy-btn" type="button" id="copy-code">העתקה</button>
@@ -452,7 +452,7 @@ const SUITES = {
   milim: {
     title: "דיוק הגייה מלא ב-MILIM-Bench (1,653 משפטים, 11 קטגוריות)",
     meta: "גבוה יותר = טוב יותר | אותו מנוע ניקוד רשמי",
-    foot: "השוואה ישירה מול מודלים פתוחים מקומיים (10 ms למשפט) ומול מודלי ענן ענקיים (שניות למשפט). HebNikud הוא מודל המשקלים הפתוחים המוביל במבחן.",
+    foot: "השוואה ישירה מול מודלים פתוחים מקומיים (10 ms למשפט) ומול מודלי ענן ענקיים (שניות למשפט). KolAI-Nikud הוא מודל המשקלים הפתוחים המוביל במבחן.",
     legend: [
       { cls: "ours", label: "המודל שלנו (משקלים פתוחים, ~9 ms)" },
       { cls: "open", label: "מודל פתוח מקומי" },
@@ -461,10 +461,10 @@ const SUITES = {
     max: 85,
     unit: "%",
     rows: [
-      { name: "HebNikud v9 (פתוח, 9 ms)", val: 73.4, cls: "ours" },
+      { name: "KolAI-Nikud (פתוח, 9 ms)", val: 73.1, cls: "ours" },
       { name: "Gemini 3.1 Pro (ענן)", val: 72.1, cls: "cloud" },
       { name: "GPT-6 Astra (ענן)", val: 71.2, cls: "cloud" },
-      { name: "RenikudPlus (פתוח)", val: 70.7, cls: "open" },
+      { name: "RenikudPlus (פתוח)", val: 71.6, cls: "open" },
       { name: "Claude Fable 5 (ענן)", val: 68.2, cls: "cloud" },
       { name: "Claude Opus 5 (ענן)", val: 65.2, cls: "cloud" },
       { name: "ReNikud base (פתוח)", val: 54.5, cls: "open" },
@@ -476,18 +476,18 @@ const SUITES = {
     meta: "נמוך יותר = טוב יותר | פחות שגיאות בכל תחום",
     foot: "נמדד על gt.tsv (250 משפטים), מאגר הלכה/שס/טלפוניה (200 משפטים) וסט מלכודות שמיעה והומוגרפים (48 משפטים).",
     legend: [
-      { cls: "ours", label: "HebNikud v9" },
+      { cls: "ours", label: "KolAI-Nikud" },
       { cls: "open", label: "RenikudPlus רשמי" }
     ],
     max: 22,
     unit: "%",
     rows: [
-      { name: "מלכודות שמיעה (48): HebNikud v9", val: 7.43, cls: "ours" },
-      { name: "מלכודות שמיעה (48): RenikudPlus", val: 13.10, cls: "open" },
-      { name: "gt.tsv כללי (250): HebNikud v9", val: 10.09, cls: "ours" },
-      { name: "gt.tsv כללי (250): RenikudPlus", val: 10.44, cls: "open" },
-      { name: "הלכה וטלפוניה (200): HebNikud v9", val: 12.68, cls: "ours" },
-      { name: "הלכה וטלפוניה (200): RenikudPlus", val: 18.24, cls: "open" }
+      { name: "מלכודות שמיעה (48): KolAI-Nikud", val: 4.42, cls: "ours" },
+      { name: "מלכודות שמיעה (48): RenikudPlus", val: 12.92, cls: "open" },
+      { name: "gt.tsv כללי (250): KolAI-Nikud", val: 10.51, cls: "ours" },
+      { name: "gt.tsv כללי (250): RenikudPlus", val: 10.20, cls: "open" },
+      { name: "הלכה וטלפוניה (200): KolAI-Nikud", val: 9.22, cls: "ours" },
+      { name: "הלכה וטלפוניה (200): RenikudPlus", val: 18.16, cls: "open" }
     ]
   },
   stt: {
@@ -513,7 +513,7 @@ const SUITES = {
   },
   tts: {
     title: "HebVoice TTS: ביצועים ורוחב פס מדודים בייצור",
-    meta: "מדידות על RTX 3060 12GB עם Jonathan Pro DP + HebNikud",
+    meta: "מדידות על RTX 3060 12GB עם Jonathan Pro DP + KolAI-Nikud",
     foot: "העברת FLAC 8kHz שומרת על איכות PCM מלאה של 16-bit תוך הקטנת תעבורת השמע פי 10 לעומת WAV 44.1kHz.",
     legend: [
       { cls: "ours", label: "HebVoice (BlueV3 + FLAC 8kHz)" },
@@ -542,7 +542,7 @@ curl -H "Authorization: Bearer my-secret" \\
   python: `from huggingface_hub import hf_hub_download
 from renikud_onnx import G2P
 
-model = hf_hub_download("showf/hebnikud-v9", "hebnikud-v9-fp16.onnx")
+model = hf_hub_download("kolai-he/KolAI-Nikud", "kolai-nikud-v10c-fp16.onnx")
 g2p = G2P(model)
 print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."))`,
   stt: `from faster_whisper import WhisperModel
