@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מודלי AI פתוחים לעברית | KolAI-Nikud, HebVoice, HebSTT</title>
-<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (KolAI-Nikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
+<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מדויקת (KolAI-Nikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -376,7 +376,7 @@
             <td id="tbl-nikud-name">KolAI-Nikud</td>
             <td>ניקוד והגייה (G2P)</td>
             <td class="num" id="tbl-nikud-score">73.1% MILIM-Bench</td>
-            <td id="tbl-nikud-gain">מקום 1 משקלים פתוחים (+1.5 pts מול RenikudPlus), מנצח Gemini 3.1 Pro ו-GPT-6</td>
+            <td id="tbl-nikud-gain">מקום 6 מתוך 13 ב-MILIM-Bench, מעל RenikudPlus (71.63%), Gemini 3.1 Pro ו-GPT-6 Astra</td>
             <td class="num">0.6 GB</td>
             <td class="ltr">Apache-2.0</td>
           </tr>
@@ -453,24 +453,29 @@
 const SUITES = {
   milim: {
     title: "דיוק הגייה מלא ב-MILIM-Bench (1,653 משפטים, 11 קטגוריות)",
-    meta: "גבוה יותר = טוב יותר | אותו מנוע ניקוד רשמי",
-    foot: "השוואה ישירה מול מודלים פתוחים מקומיים (10 ms למשפט) ומול מודלי ענן ענקיים (שניות למשפט). KolAI-Nikud הוא מודל המשקלים הפתוחים המוביל במבחן.",
+    meta: "גבוה יותר = טוב יותר | 13 העמודות, אותו סקריפט הערכה רשמי",
+    foot: "KolAI-Nikud במקום 6 מתוך 13. מעליו: ארבעה מודלי ענן ו-conikud (preview), שגם משקליו פתוחים. מעל RenikudPlus (71.63%), Gemini 3.1 Pro ו-GPT-6 Astra.",
     legend: [
-      { cls: "ours", label: "המודל שלנו (משקלים פתוחים, ~9 ms)" },
+      { cls: "ours", label: "המודל שלנו (משקלים פתוחים)" },
       { cls: "open", label: "מודל פתוח מקומי" },
       { cls: "cloud", label: "מודל ענן סגור (ייחוס)" }
     ],
     max: 85,
     unit: "%",
     rows: [
-      { name: "KolAI-Nikud (פתוח, 9 ms)", val: 73.1, cls: "ours" },
-      { name: "Gemini 3.1 Pro (ענן)", val: 72.1, cls: "cloud" },
-      { name: "GPT-6 Astra (ענן)", val: 71.2, cls: "cloud" },
-      { name: "RenikudPlus (פתוח)", val: 71.6, cls: "open" },
-      { name: "Claude Fable 5 (ענן)", val: 68.2, cls: "cloud" },
-      { name: "Claude Opus 5 (ענן)", val: 65.2, cls: "cloud" },
-      { name: "ReNikud base (פתוח)", val: 54.5, cls: "open" },
-      { name: "Phonikud (פתוח)", val: 43.3, cls: "open" }
+      { name: "Gemini 4 Neon (ענן)", val: 80.34, cls: "cloud" },
+      { name: "Gemini 4 Argon (ענן)", val: 77.31, cls: "cloud" },
+      { name: "Claude Fable 5.2 (ענן)", val: 76.65, cls: "cloud" },
+      { name: "Gemini 4 Hydrogen (ענן)", val: 76.53, cls: "cloud" },
+      { name: "conikud preview (פתוח)", val: 73.93, cls: "open" },
+      { name: "KolAI-Nikud (פתוח, מקום 6 מתוך 13)", val: 73.14, cls: "ours" },
+      { name: "Gemini 3.1 Pro (ענן)", val: 72.05, cls: "cloud" },
+      { name: "GPT-6 Astra (ענן)", val: 71.20, cls: "cloud", display: "71.20%" },
+      { name: "Claude Fable 5 (ענן)", val: 68.18, cls: "cloud" },
+      { name: "Gemini 3.7 Flash (ענן)", val: 66.42, cls: "cloud" },
+      { name: "Claude Opus 5 (ענן)", val: 65.15, cls: "cloud" },
+      { name: "ReNikud base (פתוח)", val: 54.51, cls: "open" },
+      { name: "Phonikud (פתוח)", val: 43.32, cls: "open" }
     ]
   },
   nikud_err: {
